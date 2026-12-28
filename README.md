@@ -6,7 +6,7 @@
 
 *A preview with safe posts, not a screenshot from the game. The art belongs to its artists on e621.*
 
-Two apps on the phone in the game, both showing e621.net: **Knot621** for photos and **KnotTube** for videos. Story mode only. Adults only.
+Two apps on the phone in the game, both showing e621.net: **Knot621** for photos and **KnotTube** for videos.
 
 Both apps ran in the real game on our test PC. Nobody has tried them with a controller yet.
 
@@ -53,7 +53,7 @@ Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://git.gtahub.
 1. Get [ViceHook](https://github.com/0x000NULL/vicehook/releases) 0.31.0 or newer.
 2. Put the `scripts` folder in your mods folder, the one with `ViceHook.dll` in it. KnotStar and BulgeStar already come with this mod, so you only need the zip without them.
 
-Story mode only. Close the game before you add or remove a mod.
+Close the game before you add or remove a mod.
 
 
 ## Credits
