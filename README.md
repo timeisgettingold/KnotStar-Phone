@@ -12,7 +12,7 @@ Both apps ran in the real game on our test PC. Nobody has tried them with a cont
 
 **They don't have their own icons yet.** On the phone's home screen they use the game's gallery and camera icons for now.
 
-Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) from here on, but haven't tested this mod there yet.
+Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://radicle.network/nodes/iris.radicle.network/rad:z3jnQhPdrqGfy1WTBNJPwV5q1KvCt) from here on, but haven't tested this mod there yet.
 
 ## How to use it
 
