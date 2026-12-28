@@ -12,6 +12,8 @@ Both apps ran in the real game on our test PC. Nobody has tried them with a cont
 
 **They don't have their own icons yet.** On the phone's home screen they use the game's gallery and camera icons for now.
 
+Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) from here on, but haven't tested this mod there yet.
+
 ## How to use it
 
 1. Double-click **Start the phone helper** in this mod's folder. Mods can't go online, so the helper does it. It stops by itself 10 minutes after the game.
