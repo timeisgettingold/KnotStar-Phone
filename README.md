@@ -1,0 +1,67 @@
+# KnotStar Phone
+
+**18+ only.**
+
+![Knot621, KnotTube and an open video. A preview, not a screenshot from the game.](gallery/1.jpg)
+
+*A preview with safe posts, not a screenshot from the game. The art belongs to its artists on e621.*
+
+Two apps on the phone in the game, both showing e621.net: **Knot621** for photos and **KnotTube** for videos. Story mode only. Adults only.
+
+Both apps ran in the real game on our test PC. Nobody has tried them with a controller yet.
+
+**They don't have their own icons yet.** On the phone's home screen they use the game's gallery and camera icons for now.
+
+## How to use it
+
+1. Double-click **Start the phone helper** in this mod's folder. Mods can't go online, so the helper does it. It stops by itself 10 minutes after the game.
+2. Take out the phone in the game and pick one of the two new tiles with Space.
+
+| Key | Pad | What it does |
+| --- | --- | --- |
+| Arrows | D-pad | Move around. Going past the end gets the next page |
+| Space or Enter | A | Open a photo or video |
+| Ctrl or Backspace | B | Back |
+| T | Y | Search, with e621's own tags |
+| O | RB | Hot, best ever or newest |
+| F | X | Give it a heart |
+| V | LB | Your hearts |
+| B | Right stick | Big, over the whole screen |
+
+## What shows up
+
+- **Only art rated safe,** until you change it on the mod's settings page.
+- **Anything tagged as underage never shows up,** whatever you pick. That's built in and there's no switch for it. Posts nobody has tagged yet don't show up either.
+- The artist's name and the post's address are under every picture. All art belongs to its artists.
+
+## What goes online
+
+- The helper talks to e621.net and nobody else. It sends your search, without your name, an account or anything about your PC.
+- Your hearts stay in `faves.txt` in this folder.
+- Everything it downloaded is deleted when it closes. You can read all of it in `helper.cs`.
+
+## Good to know
+
+- Videos come in e621's small size, 640 pixels at most, so the game keeps its speed.
+- Windows needs its own video player parts. The N editions need the Media Feature Pack.
+- This mod isn't made or approved by e621.
+
+## Install
+
+1. Get [ViceHook](https://github.com/0x000NULL/vicehook/releases) 0.31.0 or newer.
+2. Put the `scripts` folder in your mods folder, the one with `ViceHook.dll` in it. KnotStar and BulgeStar already come with this mod, so you only need the zip without them.
+
+Story mode only. Close the game before you add or remove a mod.
+
+
+## Credits
+
+- Mod by BredInViceCity
+- ViceHook and its Lua tools: the ViceHook project (MIT)
+- Art and videos: their artists, shown from e621.net with their names. None ship with this mod.
+
+Parts of this mod were made by other people. If you made something in it and want it gone, ask and we'll take the mod down.
+
+## License
+
+MIT for our own code. See [LICENSE](LICENSE).
