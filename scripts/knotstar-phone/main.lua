@@ -3,12 +3,15 @@
 local L, S = require("link"), require("screen")
 local APPS = {photos = vh.joaat("knotstar_phone_photos"), videos = vh.joaat("knotstar_phone_videos")}
 local ICON = {photos = 0xFBC21C2FEC307055, videos = 0xC25D6A6B7CA1E49F}      -- the game's own gallery and camera icons
+-- Our own round icons, from the small icons zip. They answer to two numbers the game has no picture for, so its own apps keep theirs.
+local OURS = {photos = {0x4B6E6F7450686F74, "knot621"}, videos = {0x4B6E6F7454756265, "knottube"}}
 local RATE = {["Safe"] = "s", ["Questionable too"] = "q", ["Everything (18+)"] = "e"}
 local RING, PER = 48, 15
 local cfg = vh.settings({
   {key = "rating", label = "What shows up", default = "Safe", options = {"Safe", "Questionable too", "Everything (18+)"}},
   {key = "volume", label = "Video sound", default = 60, min = 0, max = 100, step = 10},
-  {key = "tiles", label = "Both apps on the phone", default = true}}, function() end)
+  {key = "tiles", label = "Both apps on the phone", default = true},
+  {key = "icons", label = "Our own icons on the home screen (needs the icons zip)", default = true}}, function() end)
 local A = {app = nil, mode = "grid", tags = {photos = "", videos = ""}, sort = "hot", page = 1, sel = 1, posts = {}, state = "loading", only = false}
 local faves = {photos = {}, videos = {}}; for kind, id in (vh.read_file("faves.txt") or ""):gmatch("(%a+) (%d+)") do if faves[kind] then table.insert(faves[kind], math.tointeger(tonumber(id))) end end
 local function at(t, x) for i, v in ipairs(t) do if v == x then return i end end end
@@ -78,9 +81,16 @@ local function draw(name) layer = vh.layer_begin(layer) or layer; if name then S
 -- The key that closed our app stays away from the phone until it's up, or Ctrl would put the phone away with it.
 local function let_go(now) if now - A.shut_at > 1500 then return end; local p = vh.pad(); held.b = p and p.b or false; if now - A.shut_at < 150 or pressed.BACK or pressed.CTRL or held.b then vh.block_input("keyboard"); vh.block_input("pad") end end
 
-local tiles, was_on, rating
+local tiles, was_on, rating, round
+-- The game's mod loader may still be busy when we start, so this asks again for two minutes.
+local look = {next = 0, till = vh.ticks() + 120000}
+local function icons(now)
+  if round and not cfg.icons then for _, o in pairs(OURS) do vh.ui_picture_restore(o[1]) end; round, tiles, look.till = false, nil, now + 120000 return end
+  if round or not cfg.icons or now < look.next or now > look.till then return end; local ok, why = vh.picture_dictionary("knotstar_phone"); look.next = now + (why == "loading" and 100 or 5000)
+  if ok then round = vh.ui_picture_swap(OURS.photos[1], "knotstar_phone", OURS.photos[2]) and vh.ui_picture_swap(OURS.videos[1], "knotstar_phone", OURS.videos[2]) or false; if round then tiles = nil end end
+end
 vh.on_frame(function()
-  local now = vh.ticks(); if tiles ~= cfg.tiles then tiles = cfg.tiles; for app, id in pairs(APPS) do if tiles then vh.phone_app_add(id, ICON[app]) else vh.phone_app_remove(id) end end; if not tiles then close() end end
+  local now = vh.ticks(); if cfg.tiles then icons(now) end; if tiles ~= cfg.tiles then tiles = cfg.tiles; for app, id in pairs(APPS) do if tiles then vh.phone_app_add(id, round and OURS[app][1] or ICON[app]) else vh.phone_app_remove(id) end end; if not tiles then close() end end
   if not tiles then return end; local up = vh.phone.is_open()
   if not A.app then let_go(now); local f = up and vh.phone.selected_app() or nil; local name = f == APPS.photos and "photos" or f == APPS.videos and "videos" or nil; if not name then away = false elseif away then name = nil end
     if name ~= shown then shown = name; if name then draw(name) else vh.phone.hide() end end; L.step(now, false) return end
