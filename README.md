@@ -8,7 +8,9 @@
 
 Two apps on the phone in the game, both showing e621.net: **Knot621** for photos and **KnotTube** for videos.
 
-Both apps ran in the real game on our test PC. Nobody has tried them with a controller yet.
+> **Notice: 0.1.8 hasn't been tested in the real game yet.** Earlier versions of both apps ran there on our test PC. The new icons are the untested part. If something's off, go back to [0.1.6](https://github.com/timeisgettingold/KnotStar-Phone/raw/downloads/knotstar-phone-0.1.6.zip) and tell us what happened.
+
+Nobody has tried the apps with a controller yet.
 
 **Both apps have their own icons now**, at the top of the app and next to its name. For the phone's home screen there's an extra zip, see below. Without it, the tiles use the game's gallery and camera icons.
 
