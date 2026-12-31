@@ -1,2 +1,3 @@
-04a8f5d825b8886716029ad55a19ce84df0486add7b594ed5a15fda82b2be75a  knotstar-phone-0.1.8.zip
+7f5da92f762b483679849f00cf205bf3a2f2de6c11f91f0d620f3dd2e4e25d2c  knotstar-phone-0.1.8.zip
 551b484f620c863394bf0a59142e0aa87f70fd770068ca660f64dd6f3837bfb8  knotstar-phone-icons-0.1.8.zip
+c578c1f0fa899cf0797d6cdab1b7071a34a56948f092ee788d0a53cf4bcfed78  knotstar-phone-0.1.6.zip
