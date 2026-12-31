@@ -6,7 +6,7 @@ Two apps on the phone in the game, both showing e621.net: **Knot621** for photos
 
 Both apps ran in the real game on our test PC. Nobody has tried them with a controller yet.
 
-**They don't have their own icons yet.** On the phone's home screen they use the game's gallery and camera icons for now.
+**Both apps have their own icons now**, at the top of the app and next to its name. On the phone's home screen itself they still use the game's gallery and camera icons.
 
 Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://codefloe.com/ClemEsBot1/vodka-continued) from here on, but haven't tested this mod there yet.
 

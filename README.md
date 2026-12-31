@@ -10,7 +10,7 @@ Two apps on the phone in the game, both showing e621.net: **Knot621** for photos
 
 Both apps ran in the real game on our test PC. Nobody has tried them with a controller yet.
 
-**They don't have their own icons yet.** On the phone's home screen they use the game's gallery and camera icons for now.
+**Both apps have their own icons now**, at the top of the app and next to its name. On the phone's home screen itself they still use the game's gallery and camera icons.
 
 Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://codefloe.com/ClemEsBot1/vodka-continued) from here on, but haven't tested this mod there yet.
 
@@ -47,6 +47,10 @@ Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://codefloe.co
 - Videos come in e621's small size, 640 pixels at most, so the game keeps its speed.
 - Windows needs its own video player parts. The N editions need the Media Feature Pack.
 - This mod isn't made or approved by e621.
+
+## New in this version
+
+- Knot621 and KnotTube have their own icons, at the top of the app and next to the name.
 
 ## Install
 
