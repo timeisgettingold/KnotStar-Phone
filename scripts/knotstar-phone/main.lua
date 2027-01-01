@@ -3,8 +3,11 @@
 local L, S = require("link"), require("screen")
 local APPS = {photos = vh.joaat("knotstar_phone_photos"), videos = vh.joaat("knotstar_phone_videos")}
 local ICON = {photos = 0xFBC21C2FEC307055, videos = 0xC25D6A6B7CA1E49F}      -- the game's own gallery and camera icons
--- Our own round icons, from the small icons zip. They answer to two numbers the game has no picture for, so its own apps keep theirs.
-local OURS = {photos = {0x4B6E6F7450686F74, "knot621"}, videos = {0x4B6E6F7454756265, "knottube"}}
+-- Our own round icons, from the small icons zip. The phone only shows a picture under a name the game knows (kit 14 in the real game: made-up
+-- ones stay empty), so they borrow two its home screen doesn't use (seen in kits 14 and 16). Never app_icon_default, other mods' apps have
+-- that one, and never app_icon_taxi: one of the game's own apps shows it (kit 16).
+-- The file was called knotstar_phone in 0.1.8. That one stops the game, so nothing here may ask for it again.
+local OURS = {photos = {0x87940085FB65F439, "knot621", "app_icon_message"}, videos = {0xAF49E54C2E47257E, "knottube", "app_icon_social"}}
 local RATE = {["Safe"] = "s", ["Questionable too"] = "q", ["Everything (18+)"] = "e"}
 local RING, PER = 48, 15
 local cfg = vh.settings({
@@ -84,10 +87,13 @@ local function let_go(now) if now - A.shut_at > 1500 then return end; local p = 
 local tiles, was_on, rating, round
 -- The game's mod loader may still be busy when we start, so this asks again for two minutes.
 local look = {next = 0, till = vh.ticks() + 120000}
+-- Does this version of the game have both names? Without one the tile would be empty, so then the game's own icons stay.
+local function borrowed() for _, o in pairs(OURS) do local id, why = vh.texture("game-picture:" .. o[3]); if not id then return false, why end end return true end
 local function icons(now)
   if round and not cfg.icons then for _, o in pairs(OURS) do vh.ui_picture_restore(o[1]) end; round, tiles, look.till = false, nil, now + 120000 return end
-  if round or not cfg.icons or now < look.next or now > look.till then return end; local ok, why = vh.picture_dictionary("knotstar_phone"); look.next = now + (why == "loading" and 100 or 5000)
-  if ok then round = vh.ui_picture_swap(OURS.photos[1], "knotstar_phone", OURS.photos[2]) and vh.ui_picture_swap(OURS.videos[1], "knotstar_phone", OURS.videos[2]) or false; if round then tiles = nil end end
+  if round or not cfg.icons or now < look.next or now > look.till then return end; local ok, why = vh.picture_dictionary("knotstar_home"); look.next = now + (why == "loading" and 100 or 5000)
+  if ok then ok, why = borrowed(); if why == "pending" then look.next = now + 100 elseif why == "no such picture" then look.till = 0; vh.log("this game has no " .. OURS.photos[3] .. " or " .. OURS.videos[3] .. ", so the tiles keep the game's icons") end end
+  if ok then round = vh.ui_picture_swap(OURS.photos[1], "knotstar_home", OURS.photos[2]) and vh.ui_picture_swap(OURS.videos[1], "knotstar_home", OURS.videos[2]) or false; if round then tiles = nil end end
 end
 vh.on_frame(function()
   local now = vh.ticks(); if cfg.tiles then icons(now) end; if tiles ~= cfg.tiles then tiles = cfg.tiles; for app, id in pairs(APPS) do if tiles then vh.phone_app_add(id, round and OURS[app][1] or ICON[app]) else vh.phone_app_remove(id) end end; if not tiles then close() end end

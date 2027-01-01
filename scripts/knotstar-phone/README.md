@@ -4,18 +4,18 @@
 
 Two apps on the phone in the game, both showing e621.net: **Knot621** for photos and **KnotTube** for videos.
 
-> **Notice: 0.1.8 hasn't been tested in the real game yet.** Earlier versions of both apps ran there on our test PC. The new icons are the untested part. If something's off, go back to [0.1.6](https://github.com/timeisgettingold/KnotStar-Phone/raw/downloads/knotstar-phone-0.1.6.zip) and tell us what happened.
+> **If you have the icons zip of 0.1.8, take it out.** It can crash the game while a save loads. Delete the `knotstar-phone-icons` folder in `mods\loose`, or put in the one of 0.1.11, which replaces it.
 
 Nobody has tried the apps with a controller yet.
 
 **Both apps have their own icons now**, at the top of the app and next to its name. For the phone's home screen there's an extra zip, see below. Without it, the tiles use the game's gallery and camera icons.
 
-Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://codefloe.com/ClemEsBot1/vodka-continued) from here on, but haven't tested this mod there yet.
+Tested on VODKA 0.9.1. We plan to focus on Vodka Continued from here on, but haven't tested this mod there yet.
 
 ## How to use it
 
 1. Double-click **Start the phone helper** in this mod's folder. Mods can't go online, so the helper does it. It stops by itself 10 minutes after the game.
-2. Take out the phone in the game and pick one of the two new tiles with Space.
+2. Take out the phone in the game and pick one of the two new tiles with the key the phone shows for Select. That's Space on VODKA 0.9.1 and Shift on 0.9.0.
 
 | Key | Pad | What it does |
 | --- | --- | --- |
@@ -30,12 +30,12 @@ Tested on VODKA 0.9.1. We plan to focus on [Vodka Continued](https://codefloe.co
 
 ## Icons on the home screen
 
-This part is new, and nobody has tried it in the real game yet.
+This part is new. So far we've only tried it on VODKA 0.9.0.
 
 1. Look for `vicerpf_mods.dll` in your mods folder. If it isn't there, copy it over from the `vicerpf` folder in ViceHook's zip.
-2. Drop `knotstar-phone-icons-0.1.8.zip` on ViceHook's `install.bat`.
+2. Drop `knotstar-phone-icons-0.1.11.zip` on ViceHook's `install.bat`.
 
-If a tile stays empty, turn off **Our own icons on the home screen** on the mod's settings page. The game's own gallery and camera apps keep their icons either way.
+If a tile stays empty, turn off **Our own icons on the home screen** on the mod's settings page. The game's own apps keep their icons either way. Ours borrow two picture names the home screen doesn't use (`app_icon_message` and `app_icon_social`). If you see one of our icons anywhere else in the game, please tell us.
 
 ## What shows up
 
